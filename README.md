@@ -8,6 +8,9 @@ Snip is a tiny URL shortener split into one backend and two clients:
 
 This repository root is an aggregator superproject that pins each layer as a Git submodule.
 
+It also includes a generated release layer at `bundle/` (tracking branch `bundle`).
+Treat `bundle/` as generated output: do not hand-edit it.
+
 ## API Contract
 
 | Method | Path | Request | Response |
@@ -23,6 +26,7 @@ This repository root is an aggregator superproject that pins each layer as a Git
 | `backend/` | this same repo | `backend` |
 | `frontend/` | this same repo | `frontend` |
 | `cli/` | this same repo | `cli` |
+| `bundle/` | this same repo | `bundle` |
 
 ## Clone
 
@@ -58,6 +62,11 @@ cd cli
 node cli.js ls
 node cli.js add https://example.com
 node cli.js open <code>
+```
+
+```bash
+node scripts/build-bundle.mjs        # regenerate bundle/ locally
+node scripts/build-bundle.mjs --push # regenerate + push bundle and main
 ```
 
 The backend defaults to `http://localhost:3000`. The CLI uses `SNIP_API` to override.
