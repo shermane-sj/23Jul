@@ -1,31 +1,40 @@
-<main class="container">
-  <section class="card">
-    <h1>Snip</h1>
-    <p class="subtitle">Shorten links against <strong>http://localhost:3000</strong></p>
+<main class="page">
+  <section class="hero">
+    <h1 class="hero-title">Shorten links with zero fuss.</h1>
+    <p class="hero-subtitle">
+      Snip talks to <strong>http://localhost:3000</strong> and keeps your short links ready to share.
+    </p>
 
-    <form class="form" (ngSubmit)="createShortLink()">
-      <input
-        name="url"
-        [ngModel]="urlInput()"
-        (ngModelChange)="urlInput.set($event)"
-        type="url"
-        placeholder="https://example.com/page"
-        autocomplete="off"
-      />
-      <button type="submit" [disabled]="loading()">{{ loading() ? 'Saving...' : 'Shorten' }}</button>
+    <form class="chat-form" (ngSubmit)="createShortLink()">
+      <div class="chat-shell">
+        <input
+          class="chat-input"
+          name="url"
+          [ngModel]="urlInput()"
+          (ngModelChange)="urlInput.set($event)"
+          type="url"
+          placeholder="Paste a URL like https://example.com/page"
+          autocomplete="off"
+        />
+        <button class="chat-action" type="submit" [disabled]="loading()">
+          {{ loading() ? 'Saving...' : 'Shorten' }}
+        </button>
+      </div>
     </form>
 
     @if (error()) {
-      <p class="error">{{ error() }}</p>
+      <p class="notice notice-error">{{ error() }}</p>
     }
 
     @if (createdLink(); as created) {
-      <p class="success">
+      <p class="notice notice-success">
         Created:
         <a [href]="created.shortUrl" target="_blank" rel="noopener">{{ created.shortUrl }}</a>
       </p>
     }
+  </section>
 
+  <section class="links-card">
     <div class="table-wrap">
       <table>
         <thead>
@@ -37,9 +46,9 @@
         </thead>
         <tbody>
           @if (loadingList()) {
-            <tr><td colspan="3">Loading links...</td></tr>
+            <tr><td colspan="3" class="table-empty">Loading links...</td></tr>
           } @else if (links().length === 0) {
-            <tr><td colspan="3">No links yet.</td></tr>
+            <tr><td colspan="3" class="table-empty">No links yet.</td></tr>
           } @else {
             @for (link of links(); track link.code) {
               <tr>
