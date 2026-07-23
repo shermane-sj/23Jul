@@ -1,0 +1,58 @@
+<main class="container">
+  <section class="card">
+    <h1>Snip</h1>
+    <p class="subtitle">Shorten links against <strong>http://localhost:3000</strong></p>
+
+    <form class="form" (ngSubmit)="createShortLink()">
+      <input
+        name="url"
+        [ngModel]="urlInput()"
+        (ngModelChange)="urlInput.set($event)"
+        type="url"
+        placeholder="https://example.com/page"
+        autocomplete="off"
+      />
+      <button type="submit" [disabled]="loading()">{{ loading() ? 'Saving...' : 'Shorten' }}</button>
+    </form>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    @if (createdLink(); as created) {
+      <p class="success">
+        Created:
+        <a [href]="created.shortUrl" target="_blank" rel="noopener">{{ created.shortUrl }}</a>
+      </p>
+    }
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Short code</th>
+            <th>Original URL</th>
+            <th>Hits</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (loadingList()) {
+            <tr><td colspan="3">Loading links...</td></tr>
+          } @else if (links().length === 0) {
+            <tr><td colspan="3">No links yet.</td></tr>
+          } @else {
+            @for (link of links(); track link.code) {
+              <tr>
+                <td>
+                  <a [href]="link.shortUrl" target="_blank" rel="noopener">{{ link.code }}</a>
+                </td>
+                <td><a [href]="link.url" target="_blank" rel="noopener">{{ link.url }}</a></td>
+                <td>{{ link.hits }}</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

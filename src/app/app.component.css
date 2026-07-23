@@ -1,0 +1,93 @@
+:host {
+	color: #0f172a;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+	min-height: 100vh;
+	margin: 0;
+	padding: 2rem 1rem;
+	background: #f8fafc;
+}
+
+.card {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 1.25rem;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+}
+
+h1 {
+	margin: 0;
+	font-size: 1.5rem;
+}
+
+.subtitle {
+	margin: 0.25rem 0 1rem;
+	color: #334155;
+}
+
+.form {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0.5rem;
+}
+
+input {
+	padding: 0.625rem;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+}
+
+button {
+	padding: 0.625rem 0.875rem;
+	border: none;
+	border-radius: 8px;
+	background: #2563eb;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+button:disabled {
+	background: #94a3b8;
+	cursor: default;
+}
+
+.error {
+	margin: 0.75rem 0 0;
+	color: #b91c1c;
+}
+
+.success {
+	margin: 0.75rem 0 0;
+	color: #166534;
+}
+
+.table-wrap {
+	margin-top: 1rem;
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th,
+td {
+	text-align: left;
+	padding: 0.625rem;
+	border-top: 1px solid #e2e8f0;
+}
+
+a {
+	color: #1d4ed8;
+}
+
+@media (max-width: 640px) {
+	.form {
+		grid-template-columns: 1fr;
+	}
+}
